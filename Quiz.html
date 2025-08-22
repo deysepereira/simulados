@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio dos Titãs: 6º Ano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Configurações Gerais e Tema --- */
+        :root {
+            --cor-primaria: #00d9ff;
+            --cor-secundaria: #ff00c1;
+            --cor-sucesso: #28a745;
+            --cor-erro: #dc3545;
+            --cor-fundo-escuro: #12101a;
+            --cor-fundo-medio: #1f1c2c;
+            --cor-texto: #f0f0f0;
+            --cor-texto-secundario: #a09cb8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cor-fundo-escuro);
+            color: var(--cor-texto);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- Estrutura Principal --- */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--cor-fundo-medio);
+            padding: 30px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Cabeçalhos e Títulos --- */
+        h1, h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: var(--cor-primaria);
+            text-shadow: 0 0 10px var(--cor-primaria), 0 0 20px rgba(0, 217, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: var(--cor-texto-secundario);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* --- Ecrã Principal (Menu) --- */
+        .main-header p {
+            margin-top: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .subject-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .subject-button, .ai-button {
+            background: linear-gradient(145deg, #2a2640, #1f1c2c);
+            color: var(--cor-texto);
+            text-decoration: none;
+            padding: 25px 15px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .ai-button {
+            grid-column: 1 / -1; /* Ocupa a largura toda */
+            background: linear-gradient(145deg, #4a1a4a, #2c103c);
+            margin-top: 10px;
+        }
+
+        .subject-button:hover, .ai-button:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6);
+            border-color: var(--cor-primaria);
+        }
+        
+        .ai-button:hover {
+             border-color: var(--cor-secundaria);
+        }
+        
+        .subject-button span {
+            font-size: 2rem;
+        }
+
+        /* --- Ecrã do Quiz --- */
+        .quiz-header {
+            margin-bottom: 20px;
+        }
+        
+        #progress-container {
+            width: 100%;
+            height: 12px;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 6px;
+            margin-top: 15px;
+            border: 1px solid var(--cor-primaria);
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--cor-primaria);
+            border-radius: 6px;
+            transition: width 0.4s ease-out;
+        }
+        
+        #progress-text {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        #question-text {
+            min-height: 80px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--cor-texto-secundario);
+            color: var(--cor-texto);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background-color: rgba(0, 217, 255, 0.2);
+            border-color: var(--cor-primaria);
+        }
+
+        .option-btn.correct {
+            background-color: var(--cor-sucesso);
+            border-color: #208336;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .option-btn.incorrect {
+            background-color: var(--cor-erro);
+            border-color: #b02a37;
+            color: white;
+        }
+        
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* --- Ecrã de Resultados --- */
+        #score-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 15px 0;
+        }
+
+        #encouraging-message {
+            font-size: 1.3rem;
+            color: var(--cor-primaria);
+            margin-top: 15px;
+            min-height: 50px;
+        }
+
+        .btn-restart, .btn-explain {
+            display: inline-block;
+            color: var(--cor-fundo-escuro);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-restart {
+            background: var(--cor-primaria);
+        }
+        
+        .btn-explain {
+             background: var(--cor-secundaria);
+             margin-left: 10px;
+        }
+
+        .btn-restart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--cor-primaria);
+        }
+        
+        .btn-explain:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--cor-secundaria);
+        }
+        
+        #explanation-container {
+            margin-top: 20px;
+            text-align: left;
+            background-color: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-wrap; /* Mantém a formatação do texto da IA */
+        }
+        
+        /* --- Loader --- */
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 8px solid var(--cor-primaria);
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .subject-selection { grid-template-columns: 1fr 1fr; }
+        }
+        
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            .subject-selection { grid-template-columns: 1fr; }
+            .options-container { grid-template-columns: 1fr; }
+            h2 { font-size: 1.5rem; }
+            .btn-restart, .btn-explain { display: block; width: 100%; margin-left: 0; margin-top: 15px;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-menu">
+        <header class="main-header">
+            <h1>Desafio dos Titãs</h1>
+            <p>Apenas os mais corajosos do 6º ano ousam entrar. Escolha a sua arena e prove o seu valor!</p>
+        </header>
+        
+        <main class="subject-selection">
+            <button class="subject-button" data-subject="ingles"><span>🇬🇧</span>Inglês</button>
+            <button class="subject-button" data-subject="matematica"><span>🔢</span>Matemática</button>
+            <button class="subject-button" data-subject="ciencias"><span>🔬</span>Ciências</button>
+            <button class="subject-button" data-subject="portugues"><span>📚</span>L. Portuguesa</button>
+            <button class="subject-button" data-subject="artes"><span>🎨</span>Artes</button>
+            <button class="ai-button" id="ai-quiz-btn">✨ Gerar Quiz com IA</button>
+        </main>
+    </div>
+
+    <div class="container hidden" id="quiz-screen">
+        <header class="quiz-header">
+            <h2 id="subject-title">Carregando...</h2>
+            <div id="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <p id="progress-text">Pergunta 1 de 10</p>
+        </header>
+
+        <main id="quiz-area">
+            <h2 id="question-text">Qual é a pergunta?</h2>
+            <div id="options-container" class="options-container">
+                <!-- Opções serão inseridas aqui pelo JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <div class="container hidden" id="results-screen">
+        <h2 id="result-title">Resultados Finais</h2>
+        <p>A sua pontuação foi:</p>
+        <p id="score-text">10 de 10</p>
+        <p id="encouraging-message">Uma mensagem encorajadora aparecerá aqui.</p>
+        <div id="explanation-container" class="hidden"></div>
+        <button id="restart-btn" class="btn-restart">Jogar Novamente</button>
+        <button id="explain-btn" class="btn-explain">✨ Explicar Respostas</button>
+    </div>
+    
+    <div class="container hidden" id="loading-screen">
+        <h2>A IA está a gerar o seu desafio...</h2>
+        <div class="loader"></div>
+        <p>Por favor, aguarde um momento.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- BANCO DE DADOS DE PERGUNTAS ---
+            const quizData = {
+                matematica: [
+                    { question: "Qual o resultado de 15 x 8?", options: ["100", "110", "120", "130", "140"], answer: "120" },
+                    { question: "Um triângulo com todos os lados iguais chama-se:", options: ["Isósceles", "Escaleno", "Equilátero", "Retângulo"], answer: "Equilátero" },
+                    { question: "Quanto é 50% de 250?", options: ["100", "125", "150", "175", "50", "75"], answer: "125" },
+                    { question: "Qual é o próximo número na sequência: 2, 5, 8, 11, ...?", options: ["12", "13", "14", "15"], answer: "14" },
+                    { question: "Quantos minutos tem 3 horas?", options: ["120", "150", "180", "210", "240", "90"], answer: "180" }
+                ],
+                ciencias: [
+                    { question: "Qual é o processo em que a água evapora das plantas?", options: ["Fotossíntese", "Respiração", "Transpiração", "Condensação"], answer: "Transpiração" },
+                    { question: "Qual planeta é conhecido como 'Planeta Vermelho'?", options: ["Vénus", "Júpiter", "Marte", "Saturno", "Terra"], answer: "Marte" },
+                    { question: "O esqueleto humano é composto por quantos ossos, aproximadamente?", options: ["156", "206", "256", "306", "106"], answer: "206" },
+                    { question: "Qual gás é essencial para a respiração dos seres vivos?", options: ["Azoto", "Dióxido de Carbono", "Hidrogénio", "Oxigénio"], answer: "Oxigénio" }
+                ],
+                portugues: [
+                    { question: "Qual é o antónimo de 'rápido'?", options: ["Veloz", "Ligeiro", "Lento", "Curto", "Forte", "Fraco"], answer: "Lento" },
+                    { question: "Na frase 'A menina comeu o bolo', qual é o sujeito?", options: ["O bolo", "comeu", "A menina", "menina comeu"], answer: "A menina" },
+                    { question: "Qual destas palavras está escrita corretamente?", options: ["Concerteza", "Derrepente", "Com certeza", "De repente"], answer: "Com certeza" },
+                    { question: "O que é um substantivo coletivo?", options: ["Uma palavra que indica ação", "Uma palavra que dá qualidade", "Uma palavra que no singular indica um conjunto de seres", "Uma palavra que liga outras duas"], answer: "Uma palavra que no singular indica um conjunto de seres" }
+                ],
+                ingles: [
+                    { question: "What is the color of the sky on a clear day?", options: ["Green", "Red", "Blue", "Yellow", "Black", "White", "Purple"], answer: "Blue" },
+                    { question: "How do you say 'gato' in English?", options: ["Dog", "Bird", "Fish", "Cat", "Mouse"], answer: "Cat" },
+                    { question: "What is the opposite of 'hot'?", options: ["Warm", "Cold", "Cool", "Sunny"], answer: "Cold" },
+                    { question: "Which month comes after June?", options: ["May", "August", "July", "September"], answer: "July" }
+                ],
+                artes: [
+                    { question: "Quem é o pintor da famosa obra 'Mona Lisa'?", options: ["Van Gogh", "Picasso", "Leonardo da Vinci", "Monet", "Dalí"], answer: "Leonardo da Vinci" },
+                    { question: "Quais são as três cores primárias?", options: ["Verde, Laranja, Roxo", "Vermelho, Amarelo, Azul", "Preto, Branco, Cinzento", "Rosa, Castanho, Ciano"], answer: "Vermelho, Amarelo, Azul" },
+                    { question: "Que instrumento musical tem cordas e toca-se com um arco?", options: ["Flauta", "Piano", "Bateria", "Violino"], answer: "Violino" },
+                    { question: "A arte de criar figuras tridimensionais com argila ou pedra chama-se:", options: ["Pintura", "Desenho", "Escultura", "Música", "Dança", "Teatro"], answer: "Escultura" }
+                ]
+            };
+            
+            const encouragingMessages = [
+                "Que mente brilhante! Continue a aprender e a brilhar cada vez mais!",
+                "Excelente trabalho! Cada pergunta é um passo na sua jornada de génio.",
+                "Uau! A sua dedicação é inspiradora. Nunca pare de desafiar os seus limites!",
+                "Parabéns, Titã! O conhecimento é o seu superpoder, e você usou-o muito bem!",
+                "Fantástico! O esforço de hoje é a vitória de amanhã. Continue assim!"
+            ];
+
+            const mainMenu = document.getElementById('main-menu');
+            const quizScreen = document.getElementById('quiz-screen');
+            const resultsScreen = document.getElementById('results-screen');
+            const loadingScreen = document.getElementById('loading-screen');
+
+            const subjectButtons = document.querySelectorAll('.subject-button');
+            const aiQuizBtn = document.getElementById('ai-quiz-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const explainBtn = document.getElementById('explain-btn');
+            
+            const subjectTitleEl = document.getElementById('subject-title');
+            const questionTextEl = document.getElementById('question-text');
+            const optionsContainerEl = document.getElementById('options-container');
+            const progressTextEl = document.getElementById('progress-text');
+            const progressBarEl = document.getElementById('progress-bar');
+            const scoreTextEl = document.getElementById('score-text');
+            const encouragingMessageEl = document.getElementById('encouraging-message');
+            const explanationContainer = document.getElementById('explanation-container');
+
+            let currentQuestions = [];
+            let userAnswers = [];
+            let currentQuestionIndex = 0;
+            let score = 0;
+            const TOTAL_QUESTIONS_PER_QUIZ = 10;
+            const AI_QUESTIONS_COUNT = 5;
+
+            // --- Funções da API Gemini ---
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=`;
+
+            async function generateAiQuiz(topic) {
+                showLoading(true);
+                const prompt = `Crie um quiz de ${AI_QUESTIONS_COUNT} perguntas sobre "${topic}" para um aluno do 6º ano. As perguntas devem ser de múltipla escolha. Forneça 4 opções para cada pergunta.`;
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                questions: {
+                                    type: "ARRAY",
+                                    items: {
+                                        type: "OBJECT",
+                                        properties: {
+                                            question: { type: "STRING" },
+                                            options: { type: "ARRAY", items: { type: "STRING" } },
+                                            answer: { type: "STRING" }
+                                        },
+                                        required: ["question", "options", "answer"]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                };
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const data = await response.json();
+                    const quizContent = JSON.parse(data.candidates[0].content.parts[0].text);
+                    startQuiz('IA: ' + topic, quizContent.questions);
+                } catch (error) {
+                    console.error("Erro ao gerar quiz com IA:", error);
+                    alert("Desculpe, não foi possível gerar o quiz. Tente novamente.");
+                    showLoading(false);
+                    mainMenu.classList.remove('hidden');
+                } finally {
+                     showLoading(false);
+                }
+            }
+            
+            async function getExplanations() {
+                 explanationContainer.innerHTML = '<div class="loader"></div>';
+                 explanationContainer.classList.remove('hidden');
+                 explainBtn.disabled = true;
+
+                 const prompt = `Para o seguinte quiz, explique de forma simples e educativa para um aluno do 6º ano por que cada resposta correta está certa. \n\n` +
+                 currentQuestions.map((q, index) => {
+                     return `Pergunta ${index + 1}: ${q.question}\nResposta Correta: ${q.answer}`;
+                 }).join('\n\n');
+
+                 const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+                 try {
+                     const response = await fetch(API_URL, {
+                         method: 'POST',
+                         headers: { 'Content-Type': 'application/json' },
+                         body: JSON.stringify(payload)
+                     });
+                     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                     const data = await response.json();
+                     const explanationText = data.candidates[0].content.parts[0].text;
+                     explanationContainer.innerHTML = `<p>${explanationText.replace(/\n/g, '<br>')}</p>`;
+                 } catch (error) {
+                     console.error("Erro ao obter explicações:", error);
+                     explanationContainer.innerHTML = "<p>Desculpe, não foi possível obter as explicações.</p>";
+                 } finally {
+                     explainBtn.disabled = false;
+                 }
+            }
+
+
+            function showLoading(isLoading) {
+                mainMenu.classList.add('hidden');
+                quizScreen.classList.add('hidden');
+                resultsScreen.classList.add('hidden');
+                if (isLoading) {
+                    loadingScreen.classList.remove('hidden');
+                } else {
+                    loadingScreen.classList.add('hidden');
+                }
+            }
+
+
+            function startQuiz(subject, questions) {
+                score = 0;
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                explanationContainer.classList.add('hidden');
+                explanationContainer.innerHTML = '';
+                explainBtn.classList.remove('hidden');
+
+                currentQuestions = questions;
+                subjectTitleEl.textContent = subject.charAt(0).toUpperCase() + subject.slice(1);
+
+                mainMenu.classList.add('hidden');
+                resultsScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+
+                displayQuestion();
+            }
+
+            function displayQuestion() {
+                resetState();
+                const question = currentQuestions[currentQuestionIndex];
+                questionTextEl.textContent = question.question;
+
+                const shuffledOptions = [...question.options].sort(() => 0.5 - Math.random());
+
+                shuffledOptions.forEach(option => {
+                    const button = document.createElement('button');
+                    button.innerText = option;
+                    button.classList.add('option-btn');
+                    button.addEventListener('click', () => selectAnswer(button, option, question.answer));
+                    optionsContainerEl.appendChild(button);
+                });
+
+                updateProgress();
+            }
+            
+            function resetState() {
+                optionsContainerEl.innerHTML = '';
+            }
+
+            function selectAnswer(button, selectedOption, correctAnswer) {
+                userAnswers.push({
+                    question: currentQuestions[currentQuestionIndex].question,
+                    selected: selectedOption,
+                    correct: correctAnswer
+                });
+                
+                const allButtons = optionsContainerEl.querySelectorAll('.option-btn');
+                allButtons.forEach(btn => btn.disabled = true);
+
+                if (selectedOption === correctAnswer) {
+                    button.classList.add('correct');
+                    score++;
+                } else {
+                    button.classList.add('incorrect');
+                    allButtons.forEach(btn => {
+                        if (btn.innerText === correctAnswer) {
+                            btn.classList.add('correct');
+                        }
+                    });
+                }
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < currentQuestions.length) {
+                        displayQuestion();
+                    } else {
+                        showResults();
+                    }
+                }, 1500);
+            }
+            
+            function updateProgress() {
+                const progressPercentage = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+                progressBarEl.style.width = `${progressPercentage}%`;
+                progressTextEl.textContent = `Pergunta ${currentQuestionIndex + 1} de ${currentQuestions.length}`;
+            }
+
+            function showResults() {
+                quizScreen.classList.add('hidden');
+                resultsScreen.classList.remove('hidden');
+
+                scoreTextEl.textContent = `${score} de ${currentQuestions.length}`;
+                
+                const randomMessage = encouragingMessages[Math.floor(Math.random() * encouragingMessages.length)];
+                encouragingMessageEl.textContent = randomMessage;
+            }
+            
+            function restartQuiz() {
+                resultsScreen.classList.add('hidden');
+                mainMenu.classList.remove('hidden');
+            }
+
+            subjectButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const subject = button.dataset.subject;
+                    const questions = quizData[subject].sort(() => 0.5 - Math.random()).slice(0, TOTAL_QUESTIONS_PER_QUIZ);
+                    startQuiz(subject, questions);
+                });
+            });
+            
+            aiQuizBtn.addEventListener('click', () => {
+                const topic = prompt("Sobre que tema quer criar um quiz? (Ex: Dinossauros, Sistema Solar, etc.)");
+                if (topic && topic.trim() !== "") {
+                    generateAiQuiz(topic.trim());
+                }
+            });
+
+            restartBtn.addEventListener('click', restartQuiz);
+            explainBtn.addEventListener('click', getExplanations);
+        });
+    </script>
+</body>
+</html>
